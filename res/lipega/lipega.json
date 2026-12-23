@@ -1,0 +1,26 @@
+{
+  "app-name": "LIPEGA Fernwartung",
+  "conn-type": "incoming",
+  "override-settings": {
+    "custom-rendezvous-server": "support.lipega.org",
+    "relay-server": "support.lipega.org",
+    "api-server": "",
+    "key": "86I2DODpdGeeEALhkyPfiMzbCrfFk4BqYJG18oMw2Bs=",
+    "approve-mode": "click",
+    "allow-remote-config-modification": "N",
+    "enable-lan-discovery": "N",
+    "direct-server": "N",
+    "allow-auto-update": "N",
+    "hide-general-settings": "Y",
+    "hide-security-settings": "Y",
+    "hide-network-settings": "Y",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y",
+    "hide-remote-printer-settings": "Y",
+    "hide-help-cards": "Y",
+    "hide-tray": "Y",
+    "disable-change-id": "Y",
+    "disable-change-permanent-password": "Y"
+  }
+}
