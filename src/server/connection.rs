@@ -2051,6 +2051,8 @@ impl Connection<'_> {
         }
         self.lr.trusted_device_v2_token.clear();
         self.authorized = true;
+        // LIPEGA: Beginn der Sitzung an den HelpDesk melden
+        crate::lipega::angenommen();
         self.unauthorized_id = None;
         // One-time means gone once it has let a peer in, not once that peer
         // leaves. This session's later logins come in on the password the
@@ -7098,6 +7100,10 @@ impl Default for PortableState {
 
 impl Drop for Connection<'_> {
     fn drop(&mut self) {
+        // LIPEGA: Ende einer angenommenen Sitzung melden
+        if self.authorized {
+            crate::lipega::beendet();
+        }
         #[cfg(not(any(target_os = "android", target_os = "ios")))]
         self.release_pressed_modifiers();
 

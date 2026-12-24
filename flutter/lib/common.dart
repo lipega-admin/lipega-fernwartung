@@ -2435,6 +2435,14 @@ List<String>? urlLinkToCmdArgs(Uri uri) {
   if (uri.authority.isEmpty &&
       uri.path.split('').every((char) => char == '/')) {
     return [];
+  } else if (uri.authority == "zeichen") {
+    // LIPEGA: lipega-fernwartung://zeichen/<zeichen> aus dem HelpDesk – Ticket merken
+    // (gemeldet wird im Rust-Teil, src/lipega.rs) und Fenster nach vorn holen
+    final zeichen = uri.path.replaceAll('/', '');
+    if (RegExp(r'^[A-HJ-NP-Z2-9]{16}$').hasMatch(zeichen)) {
+      bind.mainSetLocalOption(key: 'lipega-zeichen', value: zeichen);
+    }
+    return [];
   } else if (uri.authority == "connection" && uri.path.startsWith("/new/")) {
     // For compatibility
     command = '--connect';

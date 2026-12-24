@@ -22,7 +22,11 @@ Fernwartung im LIPEGA HelpDesk. Dieser Quellcode ist nach AGPL-3.0 öffentlich.
 - „Powered by RustDesk“ ausgeblendet; stattdessen ⓘ → Seite „Über“ mit Herkunft (RustDesk, Purslane Tech),
   Lizenz (AGPL-3.0, ohne Gewährleistung) und Link auf dieses Repository (`flutter/lib/desktop/pages/desktop_setting_page.dart`)
 - Einstellungen: nur „Über“, ohne Menü links; Konto abgeschaltet (`disable-account`)
-- `.github/workflows/lipega-build.yml`: Build nur Windows x64 und macOS, erzeugt mit `res/lipega/workflow_erzeugen.py`
+- HelpDesk-Anbindung `src/lipega.rs`: Zeichen aus dem Dateinamen (`LIPEGA-Fernwartung-<zeichen>.exe`) bzw. aus dem
+  App-Link `lipega-fernwartung://zeichen/<zeichen>` (macOS, `flutter/lib/common.dart`); meldet jede Minute die ID an
+  `support.lipega.org/fernwartung/melden`, Beginn/Ende angenommener Verbindungen an `/fernwartung/sitzung`
+  (Haken in `src/server.rs`, `src/server/connection.rs`)
+- `.github/workflows/lipega-build.yml`: Build nur Windows x64 und macOS mit Apple-Chip (kein Intel-Mac), erzeugt mit `res/lipega/workflow_erzeugen.py`
 - Automatisch startende Upstream-Workflows entfernt
 
 ## Bauen

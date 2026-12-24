@@ -11,6 +11,9 @@ pub use platform::{
 #[cfg(not(any(target_os = "ios")))]
 /// cbindgen:ignore
 mod server;
+// LIPEGA: Meldungen an den HelpDesk (Zeichen aus dem Dateinamen)
+#[cfg(not(any(target_os = "ios")))]
+pub mod lipega;
 #[cfg(not(any(target_os = "ios")))]
 pub use self::server::*;
 mod client;
