@@ -220,7 +220,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
-                        buildPopupMenu(context)
+                        if (!bind.isDisableSettings()) buildPopupMenu(context)
                       ],
                     ),
                   ),
@@ -294,6 +294,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
+    // LIPEGA: bei Annahme per Klick gibt es kein Passwort – Feld ausblenden
+    if (model.approveMode == 'click') return const SizedBox.shrink();
     return Container(
       margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),
       child: Row(

@@ -462,8 +462,8 @@ class _CmHeaderState extends State<_CmHeader>
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xff00bfe1),
-            Color(0xff0071ff),
+            Color(0xff5a7360), // LIPEGA-Grün
+            Color(0xff3f5042),
           ],
         ),
       ),
@@ -477,7 +477,11 @@ class _CmHeaderState extends State<_CmHeader>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildClientAvatar().marginOnly(right: 10.0),
+          // LIPEGA: HelpDesk-Symbol statt Avatar des Anrufers
+          ClipRRect(
+                  borderRadius: BorderRadius.circular(15.0),
+                  child: loadIcon(70))
+              .marginOnly(right: 10.0),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,

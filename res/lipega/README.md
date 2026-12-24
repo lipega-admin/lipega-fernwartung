@@ -10,6 +10,11 @@ Fernwartung im LIPEGA HelpDesk. Dieser Quellcode ist nach AGPL-3.0 öffentlich.
   URL-Schema ohne Leerzeichen (`lipega-fernwartung://`)
 - Symbole (`res/`, `flutter/assets/icon.svg`, `flutter/windows/runner/resources/app_icon.ico`, `flutter/macos/Runner/AppIcon.icns`)
 - Name in `flutter/windows/runner/Runner.rc` und `flutter/macos/Runner/Info.plist`
+- Design: dunkles Design fest, Farben auf LIPEGA-Grün/-Blau (`flutter/lib/common.dart`);
+  Annahmefenster mit HelpDesk-Symbol und grünem Kopf (`flutter/lib/desktop/pages/server_page.dart`)
+- Startseite: Passwortfeld bei Annahme per Klick ausgeblendet, Einstellungsmenü aus
+  (`flutter/lib/desktop/pages/desktop_home_page.dart`); Hinweistext in `src/lang/de.rs`, `src/lang/en.rs`
+- Statt „Powered by RustDesk“: „Lizenz & Quellcode (AGPL)“ mit Link auf dieses Repository (`loadPowered` in `flutter/lib/common.dart`)
 - `.github/workflows/lipega-build.yml`: Build nur Windows x64 und macOS, erzeugt mit `res/lipega/workflow_erzeugen.py`
 - Automatisch startende Upstream-Workflows entfernt
 

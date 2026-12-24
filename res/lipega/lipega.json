@@ -1,6 +1,7 @@
 {
   "app-name": "LIPEGA Fernwartung",
   "conn-type": "incoming",
+  "disable-settings": "Y",
   "override-settings": {
     "custom-rendezvous-server": "support.lipega.org",
     "relay-server": "support.lipega.org",
@@ -21,6 +22,8 @@
     "hide-help-cards": "Y",
     "hide-tray": "Y",
     "disable-change-id": "Y",
-    "disable-change-permanent-password": "Y"
+    "disable-change-permanent-password": "Y",
+    "theme": "dark",
+    "hide-elevate-button-in-accept-window": "Y"
   }
 }
