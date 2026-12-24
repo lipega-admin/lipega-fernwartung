@@ -3893,6 +3893,9 @@ class _LogoState extends State<_Logo> {
 }
 
 // max 300 x 60
+// LIPEGA: eigene Versionsnummer der LIPEGA Fernwartung (Startseite); RustDesk-Version steht unter „Über“
+const kLipegaVersion = '1.0.0';
+
 Widget loadLogo() => const _Logo();
 
 Widget loadIcon(double size) {

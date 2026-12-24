@@ -126,7 +126,8 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
               ),
             ).marginSymmetric(horizontal: em),
             Container(
-              width: isIncomingOnly ? 226 : null,
+              // LIPEGA: rechts daneben sitzt das ⓘ (Über)
+              width: isIncomingOnly ? 190 : null,
               child: _buildConnStatusMsg(),
             ),
             // stop

@@ -31,7 +31,7 @@ WINDOWS_HOCHLADEN = """      - name: LIPEGA - Windows-EXE hochladen
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: LIPEGA-Fernwartung-windows-x64
-          path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+          path: ./SignOutput/LIPEGA-Fernwartung.exe
           if-no-files-found: error
 
 """
@@ -99,6 +99,9 @@ def main():
                       '"./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"\n')
     neu = neu.replace("name: rustdesk-unsigned-macos-${{ matrix.job.arch }}", "name: LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}")
     # Apple-Chip: macos-26 bekommt bei kostenlosen Konten keinen Runner (Abbruch nach 15 min) → macos-15
+    # Dateinamen wie im HelpDesk-Dienst (clients/): LIPEGA-Fernwartung.exe, LIPEGA-Fernwartung-macos-<arch>.dmg
+    neu = neu.replace("./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe", "./SignOutput/LIPEGA-Fernwartung.exe")
+    neu = neu.replace("rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg", "LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}.dmg")
     assert neu.count("os: macos-26,") == 1, "Runner-Zeile für aarch64 nicht eindeutig"
     neu = neu.replace("os: macos-26,", "os: macos-15,")
 

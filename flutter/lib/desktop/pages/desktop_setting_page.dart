@@ -2694,7 +2694,7 @@ class _AboutState extends State<_About> {
                         children: [
                           // LIPEGA: Herkunft, Urheber und Lizenz (AGPL-3.0, Abschnitt 5d)
                           const Text(
-                            'LIPEGA Fernwartung – angepasst von LIPEGA',
+                            'LIPEGA Fernwartung $kLipegaVersion – angepasst von LIPEGA',
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white),

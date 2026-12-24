@@ -386,13 +386,13 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/LIPEGA-Fernwartung.exe
 
       - name: LIPEGA - Windows-EXE hochladen
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: LIPEGA-Fernwartung-windows-x64
-          path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+          path: ./SignOutput/LIPEGA-Fernwartung.exe
           if-no-files-found: error
 
   build-for-macOS:
@@ -597,12 +597,12 @@ jobs:
           CREATE_DMG="$(readlink -f "$CREATE_DMG")"
           sed -i -e 's/MAXIMUM_UNMOUNTING_ATTEMPTS=3/MAXIMUM_UNMOUNTING_ATTEMPTS=7/' "$CREATE_DMG"
           mv "./flutter/build/macos/Build/Products/Release/RustDesk.app" "./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"
-          create-dmg --volname "LIPEGA Fernwartung" --icon "LIPEGA Fernwartung.app" 200 190 --hide-extension "LIPEGA Fernwartung.app" --window-size 800 400 --app-drop-link 600 185 rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg "./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"
+          create-dmg --volname "LIPEGA Fernwartung" --icon "LIPEGA Fernwartung.app" 200 190 --hide-extension "LIPEGA Fernwartung.app" --window-size 800 400 --app-drop-link 600 185 LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}.dmg "./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"
 
       - name: Upload unsigned macOS app
         if: env.UPLOAD_ARTIFACT == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}
-          path: rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg # can not upload the directory directly or tar.gz, which destroy the link structure, causing the codesign failed
+          path: LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}.dmg # can not upload the directory directly or tar.gz, which destroy the link structure, causing the codesign failed
 

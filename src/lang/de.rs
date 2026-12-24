@@ -3,7 +3,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
     [
         ("Status", "Status"),
         ("Your Desktop", "Ihr Desktop"),
-        ("desk_tip", "Der LIPEGA Support kann sich mit dieser ID verbinden. Jede Verbindung müssen Sie bestätigen."),
+        ("desk_tip", "Jede Verbindung müssen Sie bestätigen. Der LIPEGA Support kann sich mit dieser ID verbinden:"),
         ("Password", "Passwort"),
         ("Ready", "Bereit"),
         ("Established", "Verbunden"),
