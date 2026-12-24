@@ -220,7 +220,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                   ?.color
                                   ?.withOpacity(0.5)),
                         ).marginOnly(top: 5),
-                        if (!bind.isDisableSettings()) buildPopupMenu(context)
+                        buildPopupMenu(context)
                       ],
                     ),
                   ),
@@ -256,10 +256,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   Widget buildPopupMenu(BuildContext context) {
     final textColor = Theme.of(context).textTheme.titleLarge?.color;
     RxBool hover = false.obs;
+    // LIPEGA: Einstellungen sind aus – das Symbol öffnet nur „Über“ (Lizenzhinweise, AGPL)
+    final nurUeber = bind.isDisableSettings();
     return InkWell(
-      onTap: DesktopTabPage.onAddSetting,
+      onTap: nurUeber
+          ? () => DesktopSettingPage.switch2page(SettingsTabKey.about)
+          : DesktopTabPage.onAddSetting,
       child: Tooltip(
-        message: translate('Settings'),
+        message: translate(nurUeber ? 'About' : 'Settings'),
         child: Obx(
           () => CircleAvatar(
             radius: 15,
@@ -267,7 +271,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 ? Theme.of(context).scaffoldBackgroundColor
                 : Theme.of(context).colorScheme.background,
             child: Icon(
-              Icons.more_vert_outlined,
+              nurUeber ? Icons.info_outline : Icons.more_vert_outlined,
               size: 20,
               color: hover.value ? textColor : textColor?.withOpacity(0.5),
             ),

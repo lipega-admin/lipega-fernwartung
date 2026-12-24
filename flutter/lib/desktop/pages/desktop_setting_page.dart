@@ -280,16 +280,19 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
       backgroundColor: Theme.of(context).colorScheme.background,
       body: _buildBlock(
         children: <Widget>[
-          SizedBox(
-            width: _kTabWidth,
-            child: Column(
-              children: [
-                _header(context),
-                Flexible(child: _listView(tabs: _settingTabs())),
-              ],
+          // LIPEGA: nur eine Seite („Über“) – Menü links entfällt
+          if (DesktopSettingPage.tabKeys.length > 1)
+            SizedBox(
+              width: _kTabWidth,
+              child: Column(
+                children: [
+                  _header(context),
+                  Flexible(child: _listView(tabs: _settingTabs())),
+                ],
+              ),
             ),
-          ),
-          const VerticalDivider(width: 1),
+          if (DesktopSettingPage.tabKeys.length > 1)
+            const VerticalDivider(width: 1),
           Expanded(
             child: Container(
               color: Theme.of(context).scaffoldBackgroundColor,
@@ -2659,16 +2662,12 @@ class _AboutState extends State<_About> {
               SelectionArea(
                   child: Text('${translate('Build Date')}: $buildDate')
                       .marginSymmetric(vertical: 4.0)),
-              if (!isWeb)
-                SelectionArea(
-                    child: Text('${translate('Fingerprint')}: $fingerprint')
-                        .marginSymmetric(vertical: 4.0)),
               SelectionArea(
                   child: Text('${translate('ID')}: $myId')
                       .marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com/privacy.html');
+                    launchUrlString('https://lipega.org/datenschutz');
                   },
                   child: Text(
                     translate('Privacy Statement'),
@@ -2676,14 +2675,14 @@ class _AboutState extends State<_About> {
                   ).marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://rustdesk.com');
+                    launchUrlString('https://lipega.org');
                   },
                   child: Text(
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: const BoxDecoration(color: Color(0xFF3F5042)), // LIPEGA-Grün
                 padding:
                     const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
                 child: SelectionArea(
@@ -2693,16 +2692,33 @@ class _AboutState extends State<_About> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                          Text(
-                            translate('Slogan_tip'),
+                          // LIPEGA: Herkunft, Urheber und Lizenz (AGPL-3.0, Abschnitt 5d)
+                          const Text(
+                            'LIPEGA Fernwartung – angepasst von LIPEGA',
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: Colors.white),
-                          )
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Basiert auf RustDesk, Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.${license.isEmpty ? '' : '\n$license'}',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Lizenz: GNU AGPL-3.0, ohne jede Gewährleistung.',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                          InkWell(
+                            onTap: () => launchUrlString(
+                                'https://github.com/lipega-admin/lipega-fernwartung'),
+                            child: const Text(
+                              'Quellcode: github.com/lipega-admin/lipega-fernwartung',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  decoration: TextDecoration.underline),
+                            ),
+                          ),
                         ],
                       ),
                     ),

@@ -3812,8 +3812,7 @@ Widget loadPowered(BuildContext context) {
     cursor: SystemMouseCursors.click,
     child: GestureDetector(
       onTap: () {
-        // LIPEGA: Lizenzhinweis (AGPL) mit Link auf den Quellcode
-        launchUrl(Uri.parse('https://github.com/lipega-admin/lipega-fernwartung'));
+        launchUrl(Uri.parse('https://rustdesk.com'));
       },
       child: Opacity(
           opacity: 0.5,

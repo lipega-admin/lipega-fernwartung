@@ -14,7 +14,9 @@ Fernwartung im LIPEGA HelpDesk. Dieser Quellcode ist nach AGPL-3.0 öffentlich.
   Annahmefenster mit HelpDesk-Symbol und grünem Kopf (`flutter/lib/desktop/pages/server_page.dart`)
 - Startseite: Passwortfeld bei Annahme per Klick ausgeblendet, Einstellungsmenü aus
   (`flutter/lib/desktop/pages/desktop_home_page.dart`); Hinweistext in `src/lang/de.rs`, `src/lang/en.rs`
-- Statt „Powered by RustDesk“: „Lizenz & Quellcode (AGPL)“ mit Link auf dieses Repository (`loadPowered` in `flutter/lib/common.dart`)
+- „Powered by RustDesk“ ausgeblendet; stattdessen ⓘ neben der ID → Seite „Über“ mit Herkunft (RustDesk, Purslane Tech),
+  Lizenz (AGPL-3.0, ohne Gewährleistung) und Link auf dieses Repository (`flutter/lib/desktop/pages/desktop_setting_page.dart`)
+- Einstellungen: nur „Über“, ohne Menü links; Konto abgeschaltet (`disable-account`)
 - `.github/workflows/lipega-build.yml`: Build nur Windows x64 und macOS, erzeugt mit `res/lipega/workflow_erzeugen.py`
 - Automatisch startende Upstream-Workflows entfernt
 
