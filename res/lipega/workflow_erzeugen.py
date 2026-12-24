@@ -98,6 +98,9 @@ def main():
     neu = neu.replace("./flutter/build/macos/Build/Products/Release/RustDesk.app\n",
                       '"./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"\n')
     neu = neu.replace("name: rustdesk-unsigned-macos-${{ matrix.job.arch }}", "name: LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}")
+    # Apple-Chip: macos-26 bekommt bei kostenlosen Konten keinen Runner (Abbruch nach 15 min) → macos-15
+    assert neu.count("os: macos-26,") == 1, "Runner-Zeile für aarch64 nicht eindeutig"
+    neu = neu.replace("os: macos-26,", "os: macos-15,")
 
     ZIEL.write_text("# Erzeugt von res/lipega/workflow_erzeugen.py – nicht von Hand ändern\n" + neu)
     print(f"geschrieben: {ZIEL.relative_to(WURZEL)}")
