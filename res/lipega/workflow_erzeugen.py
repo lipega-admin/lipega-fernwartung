@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt .github/workflows/lipega-build.yml aus dem Upstream-Workflow flutter-build.yml.
 
-Nur Windows x64 (portable EXE) und macOS (Intel + Apple-Chip), unsigniert, Ergebnisse als Artefakte.
+Nur Windows x64 (portable EXE) und macOS (nur Apple-Chip), unsigniert, Ergebnisse als Artefakte.
 Nach jedem Upstream-Merge neu ausführen:  python3 res/lipega/workflow_erzeugen.py
 """
 import re
@@ -98,6 +98,10 @@ def main():
     neu = neu.replace("./flutter/build/macos/Build/Products/Release/RustDesk.app\n",
                       '"./flutter/build/macos/Build/Products/Release/LIPEGA Fernwartung.app"\n')
     neu = neu.replace("name: rustdesk-unsigned-macos-${{ matrix.job.arch }}", "name: LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}")
+    # Kein Intel-Mac: Runner macos-26-intel oft nicht verfügbar, GitHub stellt ihn 2027 ein
+    intel = re.compile(r"\n          - \{\n              target: x86_64-apple-darwin,.*?\n            \}", re.S)
+    assert len(intel.findall(neu)) == 1, "Intel-Mac-Eintrag nicht eindeutig"
+    neu = intel.sub("", neu)
     # Apple-Chip: macos-26 bekommt bei kostenlosen Konten keinen Runner (Abbruch nach 15 min) → macos-15
     # Dateinamen wie im HelpDesk-Dienst (clients/): LIPEGA-Fernwartung.exe, LIPEGA-Fernwartung-macos-<arch>.dmg
     neu = neu.replace("./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe", "./SignOutput/LIPEGA-Fernwartung.exe")
