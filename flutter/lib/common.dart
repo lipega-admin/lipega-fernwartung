@@ -3889,10 +3889,11 @@ class _LogoState extends State<_Logo> {
               return Container();
             },
           );
+          // LIPEGA: Logo kleiner (ca. 190 px) mit mehr Rand
           return Container(
-            constraints: BoxConstraints(maxWidth: 300, maxHeight: 60),
+            constraints: BoxConstraints(maxWidth: 190, maxHeight: 44),
             child: image,
-          ).marginOnly(left: 12, right: 12, top: 12);
+          ).marginOnly(left: 24, right: 24, top: 20, bottom: 4);
         }
         return const Offstage();
       },
@@ -3902,7 +3903,7 @@ class _LogoState extends State<_Logo> {
 
 // max 300 x 60
 // LIPEGA: eigene Versionsnummer der LIPEGA Fernwartung (Startseite); RustDesk-Version steht unter „Über“
-const kLipegaVersion = '1.0.0';
+const kLipegaVersion = '1.0.1';
 
 Widget loadLogo() => const _Logo();
 

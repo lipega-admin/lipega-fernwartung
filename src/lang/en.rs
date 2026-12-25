@@ -1,7 +1,8 @@
 lazy_static::lazy_static! {
 pub static ref T: std::collections::HashMap<&'static str, &'static str> =
     [
-        ("desk_tip", "You must confirm every connection. LIPEGA Support can connect using this ID:"),
+        ("desk_tip", "You confirm every connection yourself. LIPEGA Support connects using this ID:"),
+        ("Request access to your device", "wants to connect"),
         ("connecting_status", "Connecting to the RustDesk network..."),
         ("not_ready_status", "Not ready. Please check your connection"),
         ("ID/Relay Server", "ID/Relay server"),

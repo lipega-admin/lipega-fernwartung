@@ -3,7 +3,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
     [
         ("Status", "Status"),
         ("Your Desktop", "Ihr Desktop"),
-        ("desk_tip", "Jede Verbindung müssen Sie bestätigen. Der LIPEGA Support kann sich mit dieser ID verbinden:"),
+        ("desk_tip", "Jede Verbindung bestätigen Sie selbst. Der LIPEGA Support verbindet sich mit dieser ID:"),
         ("Password", "Passwort"),
         ("Ready", "Bereit"),
         ("Established", "Verbunden"),
@@ -393,7 +393,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("One-time Password", "Einmalpasswort"),
         ("Use one-time password", "Einmalpasswort verwenden"),
         ("One-time password length", "Länge des Einmalpassworts"),
-        ("Request access to your device", "Zugriff auf Ihr Gerät anfordern"),
+        ("Request access to your device", "möchte sich verbinden"),
         ("Hide connection management window", "Fenster zur Verwaltung der Verbindung verstecken"),
         ("hide_cm_tip", "Dies ist nur möglich, wenn der Zugriff über ein permanentes Passwort erfolgt."),
         ("wayland_experiment_tip", "Die Unterstützung von Wayland ist nur experimentell. Bitte nutzen Sie X11, wenn Sie einen unbeaufsichtigten Zugriff benötigen."),

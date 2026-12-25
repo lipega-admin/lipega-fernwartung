@@ -2768,6 +2768,11 @@ pub fn main_get_printer_names() -> SyncReturn<String> {
 }
 
 pub fn main_get_common(key: String) -> String {
+    // LIPEGA: Ticketnummer der Fernwartung für die Startseite (src/lipega.rs)
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    if key == "lipega-ticket" {
+        return crate::lipega::ticket();
+    }
     if key == "is-printer-installed" {
         #[cfg(target_os = "windows")]
         {

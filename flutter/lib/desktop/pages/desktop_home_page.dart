@@ -49,6 +49,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   var watchIsCanRecordAudio = false;
   Timer? _updateTimer;
   bool isCardClosed = false;
+  // LIPEGA: Ticket, zu dem dieses Programm gehört (vom HelpDesk gemeldet, src/lipega.rs)
+  final RxString _lipegaTicket = ''.obs;
 
   final RxBool _editHover = false.obs;
   final RxBool _block = false.obs;
@@ -404,6 +406,24 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               overflow: TextOverflow.clip,
               style: Theme.of(context).textTheme.bodySmall,
             ),
+          // LIPEGA: Hinweis auf das Ticket, sobald der HelpDesk geantwortet hat
+          if (!isOutgoingOnly)
+            Obx(() => _lipegaTicket.value.isEmpty
+                ? const SizedBox.shrink()
+                : Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      'Verbunden mit Ticket ${_lipegaTicket.value}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  )),
           if (isOutgoingOnly)
             Text(
               translate("outgoing_only_desk_tip"),
@@ -706,6 +726,15 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     super.initState();
     _updateTimer = periodic_immediate(const Duration(seconds: 1), () async {
       await gFFI.serverModel.fetchID();
+      final ticket = await bind.mainGetCommon(key: 'lipega-ticket');
+      if (ticket != _lipegaTicket.value) {
+        _lipegaTicket.value = ticket;
+        if (isInHomePage()) {
+          Future.delayed(Duration(milliseconds: 300), () {
+            _updateWindowSize();
+          });
+        }
+      }
       final error = await bind.mainGetError();
       if (systemError != error) {
         systemError = error;
