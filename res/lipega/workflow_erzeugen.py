@@ -102,12 +102,12 @@ def main():
     intel = re.compile(r"\n          - \{\n              target: x86_64-apple-darwin,.*?\n            \}", re.S)
     assert len(intel.findall(neu)) == 1, "Intel-Mac-Eintrag nicht eindeutig"
     neu = intel.sub("", neu)
-    # Apple-Chip: macos-26 bekommt bei kostenlosen Konten keinen Runner (Abbruch nach 15 min) → macos-15
+    # Apple-Chip: macos-26 und macos-15 bekamen im Dez. 2026 wiederholt keinen Runner (Abbruch nach 15 min) → macos-14
     # Dateinamen wie im HelpDesk-Dienst (clients/): LIPEGA-Fernwartung.exe, LIPEGA-Fernwartung-macos-<arch>.dmg
     neu = neu.replace("./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe", "./SignOutput/LIPEGA-Fernwartung.exe")
     neu = neu.replace("rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg", "LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}.dmg")
     assert neu.count("os: macos-26,") == 1, "Runner-Zeile für aarch64 nicht eindeutig"
-    neu = neu.replace("os: macos-26,", "os: macos-15,")
+    neu = neu.replace("os: macos-26,", "os: macos-14,")
 
     ZIEL.write_text("# Erzeugt von res/lipega/workflow_erzeugen.py – nicht von Hand ändern\n" + neu)
     print(f"geschrieben: {ZIEL.relative_to(WURZEL)}")
