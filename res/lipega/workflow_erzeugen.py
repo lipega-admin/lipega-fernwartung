@@ -102,12 +102,30 @@ def main():
     intel = re.compile(r"\n          - \{\n              target: x86_64-apple-darwin,.*?\n            \}", re.S)
     assert len(intel.findall(neu)) == 1, "Intel-Mac-Eintrag nicht eindeutig"
     neu = intel.sub("", neu)
-    # Apple-Chip: macos-26 und macos-15 bekamen im Dez. 2026 wiederholt keinen Runner (Abbruch nach 15 min) → macos-14
+    # Apple-Chip: eigener Runner auf dem Mac des Admins. Gehostete arm64-Runner (macos-26, macos-15)
+    # bekamen im Dez. 2026 wiederholt keine Maschine, macos-14 ist abgeschaltet.
+    # Eigener Runner: kein sudo, kein wget → NASM nach $RUNNER_TEMP/bin statt /usr/local/bin
     # Dateinamen wie im HelpDesk-Dienst (clients/): LIPEGA-Fernwartung.exe, LIPEGA-Fernwartung-macos-<arch>.dmg
     neu = neu.replace("./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe", "./SignOutput/LIPEGA-Fernwartung.exe")
     neu = neu.replace("rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.dmg", "LIPEGA-Fernwartung-macos-${{ matrix.job.arch }}.dmg")
     assert neu.count("os: macos-26,") == 1, "Runner-Zeile für aarch64 nicht eindeutig"
-    neu = neu.replace("os: macos-26,", "os: macos-14,")
+    neu = neu.replace("os: macos-26,", "os: [self-hosted, macOS, ARM64],")
+    nasm_alt = (
+        "          wget https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip\n"
+        "          echo \"0d29bcd8a5fc617333f4549c7c1f93d1866a4a0915c40359e0a8585bb1a5aa75  nasm-2.16.03-macosx.zip\" | shasum -a 256 -c -\n"
+        "          unzip nasm-2.16.03-macosx.zip\n"
+        "          sudo cp nasm-2.16.03/nasm /usr/local/bin/nasm\n"
+        "          nasm --version\n")
+    nasm_neu = (
+        "          curl -fsSLO https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip\n"
+        "          echo \"0d29bcd8a5fc617333f4549c7c1f93d1866a4a0915c40359e0a8585bb1a5aa75  nasm-2.16.03-macosx.zip\" | shasum -a 256 -c -\n"
+        "          unzip -o nasm-2.16.03-macosx.zip\n"
+        "          mkdir -p \"$RUNNER_TEMP/bin\"\n"
+        "          cp nasm-2.16.03/nasm \"$RUNNER_TEMP/bin/nasm\"\n"
+        "          echo \"$RUNNER_TEMP/bin\" >> \"$GITHUB_PATH\"\n"
+        "          \"$RUNNER_TEMP/bin/nasm\" --version\n")
+    assert neu.count(nasm_alt) == 1, "NASM-Schritt nicht eindeutig"
+    neu = neu.replace(nasm_alt, nasm_neu)
 
     ZIEL.write_text("# Erzeugt von res/lipega/workflow_erzeugen.py – nicht von Hand ändern\n" + neu)
     print(f"geschrieben: {ZIEL.relative_to(WURZEL)}")
