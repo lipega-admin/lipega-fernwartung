@@ -427,6 +427,20 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Use Xcode 26 (self-hosted runner)
+        # Xcode 27 on the runner Mac only accepts macOS deployment targets from 12.0; the Flutter
+        # pods (FlutterMacOS, plugins) still declare 10.13–10.15 and the build fails. Same Xcode 26
+        # as the LIPEGA iOS app (sparsebundle mounted at /Volumes/Xcode26).
+        shell: bash
+        run: |
+          XCODE_APP=/Volumes/Xcode26/Xcode-26.app
+          if [ ! -d "$XCODE_APP" ]; then
+            echo "::error::$XCODE_APP fehlt – Sparsebundle mit Xcode 26 auf dem Runner-Mac einhängen"
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$XCODE_APP/Contents/Developer" xcodebuild -version
+
       - name: Install build runtime
         run: |
           # No `llvm`: bindgen loads Xcode's libclang first, and Homebrew has no Intel bottles,
